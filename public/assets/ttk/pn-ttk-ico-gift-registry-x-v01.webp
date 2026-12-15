@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Framika Wedding Invitations</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#faf7f2;color:#2d2926}
+header{text-align:center;padding:55px 20px 30px}
+h1{margin:0 0 10px;font-size:42px}
+p{color:#6d655e;font-size:18px}
+.grid{max-width:1100px;margin:20px auto 60px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:18px;padding:28px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.08)}
+.card h2{margin:0 0 18px}
+.card a{display:inline-block;padding:12px 22px;border-radius:10px;background:#2d2926;color:white;text-decoration:none}
+.card a:hover{opacity:.85}
+footer{text-align:center;padding:30px;color:#8a8179}
+</style>
+</head>
+<body>
+<header>
+<h1>Framika Wedding Invitations</h1>
+<p>Choose your wedding invitation template</p>
+</header>
+
+<main class="grid">
+<div class="card"><h2>Template 1</h2><a href="/template1/">View Invitation</a></div>
+<div class="card"><h2>Template 2</h2><a href="/template2/">View Invitation</a></div>
+<div class="card"><h2>Template 3</h2><a href="/template3/">View Invitation</a></div>
+<div class="card"><h2>Template 4</h2><a href="/template4/">View Invitation</a></div>
+<div class="card"><h2>Template 5</h2><a href="/template5/">View Invitation</a></div>
+<div class="card"><h2>Template 6</h2><a href="/template6/">View Invitation</a></div>
+<div class="card"><h2>Template 7</h2><a href="/template7/">View Invitation</a></div>
+<div class="card"><h2>Template 8</h2><a href="/template8/">View Invitation</a></div>
+<div class="card"><h2>Template 9</h2><a href="/template9/">View Invitation</a></div>
+<div class="card"><h2>Template 10</h2><a href="/template10/">View Invitation</a></div>
+</main>
+
+<footer>© Framika Wedding Invitations</footer>
+</body>
+</html>
