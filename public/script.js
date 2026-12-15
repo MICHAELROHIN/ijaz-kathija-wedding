@@ -1384,7 +1384,7 @@ function triggerIntro() {
   setTimeout(() => introEl.classList.add("show-names"),  1200);
   setTimeout(() => introEl.classList.add("show-date"),   2200);
   setTimeout(() => introEl.classList.add("show-venue"),  2550);
-  setTimeout(() => introEl.classList.add("show-lotus"),  3100);
+  setTimeout(() => introEl.classList.add("show-lotus"),  1200);
 }
 
 /* ─────────────────────────────────────
@@ -2232,7 +2232,7 @@ if (document.readyState !== "loading") initRSVP();
 /* ═══════════════════════════════════════════════════════════════
    Config Phase 2 override (runs after all init)
    Patches text DOM elements: intro names, invite, RSVP, closing,
-   calendar links, and music. Arrays were already handled in Phase 1.
+   scratch-card date, calendar links, and music. Arrays were handled in Phase 1.
 ═══════════════════════════════════════════════════════════════ */
 (function applyConfigPhase2() {
   var C = (typeof window !== 'undefined') ? window.__WEDDING_CONFIG__ : null;
@@ -2280,28 +2280,25 @@ if (document.readyState !== "loading") initRSVP();
   var introVenue = document.getElementById('introVenue');
   if (introVenue && couple.venue) introVenue.textContent = couple.venue;
 
-  /* ── Invite — couple names ── */
-  var invNames = document.querySelector('.inv-names');
-  if (invNames && couple.bride && couple.groom) {
-    invNames.innerHTML = couple.groom + ' <span class="inv-amp">&amp;</span> ' + couple.bride;
-  }
+  /* ── Invite — names and their parents ── */
+  var groomName = document.querySelector('.inv-groom-name');
+  var brideName = document.querySelector('.inv-bride-name');
+  if (couple.groom && groomName) groomName.textContent = couple.groom;
+  if (couple.bride && brideName) brideName.textContent = couple.bride;
 
-  /* ── Invite — parents ── */
-  var invParents = document.querySelector('.inv-parents');
-  if (invParents && (invite.brideFather || invite.groomFather)) {
-    var bF = invite.brideFather || '', bM = invite.brideMother || '';
-    var gF = invite.groomFather || '', gM = invite.groomMother || '';
-    var isGroomFirst = invite.parentsOrder === 'groom_first';
-    var line1 = (isGroomFirst ? 'S/O ' : 'D/O ') + bF + ' &amp; ' + bM;
-    var line2 = (isGroomFirst ? 'D/O ' : 'S/O ') + gF + ' &amp; ' + gM;
-    invParents.innerHTML = '<p>' + line1 + '</p><p>' + line2 + '</p>';
-  }
+  var groomParents = document.querySelector('.inv-groom-parents');
+  var brideParents = document.querySelector('.inv-bride-parents');
+  var groomParentNames = [invite.groomFather, invite.groomMother].filter(Boolean).join(' & ');
+  var brideParentNames = [invite.brideFather, invite.brideMother].filter(Boolean).join(' & ');
+  if (groomParents && groomParentNames) groomParents.textContent = '(S/O ' + groomParentNames + ')';
+  if (brideParents && brideParentNames) brideParents.textContent = '(D/O ' + brideParentNames + ')';
 
-  /* ── Invite — date and venue ── */
-  var invDate = document.querySelector('.inv-date');
-  if (invDate && couple.date) invDate.textContent = fmtLong(couple.date);
-  var invVenue = document.querySelector('.inv-venue');
-  if (invVenue && couple.venue) invVenue.textContent = couple.venue;
+  /* ── Scratch card — wedding date ── */
+  var scratchDate = document.getElementById('scratchDate');
+  if (scratchDate && couple.date) {
+    scratchDate.textContent = fmtLong(couple.date);
+    scratchDate.setAttribute('datetime', couple.date);
+  }
 
   /* ── Invite — opening blessing (shown when grandparents are off) ──
      Keep the template's static 3-line default untouched; only override
@@ -2560,4 +2557,268 @@ if (document.readyState !== "loading") initRSVP();
   if (lamp) lamp.addEventListener('load', queue);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
   window.addEventListener('load', queue);
+})();
+
+(function initDateScratchCard() {
+  var canvas = document.getElementById('dateScratchCanvas');
+  var card = document.getElementById('dateScratchCard');
+  var hint = document.getElementById('dateScratchHint');
+  if (!canvas || !card) return;
+
+  var context = canvas.getContext('2d');
+  if (!context) {
+    card.classList.add('is-revealed');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.tabIndex = -1;
+    return;
+  }
+
+  var width = 0;
+  var height = 0;
+  var pixelRatio = 1;
+  var isDrawing = false;
+  var isRevealed = false;
+  var lastPoint = null;
+  var hasScratched = false;
+
+  function roundRectPath(x, y, w, h, r) {
+    context.beginPath();
+    context.moveTo(x + r, y);
+    context.arcTo(x + w, y, x + w, y + h, r);
+    context.arcTo(x + w, y + h, x, y + h, r);
+    context.arcTo(x, y + h, x, y, r);
+    context.arcTo(x, y, x + w, y, r);
+    context.closePath();
+  }
+
+  function drawStar(cx, cy, size, alpha) {
+    context.save();
+    context.translate(cx, cy);
+    context.fillStyle = 'rgba(255, 252, 238, ' + alpha + ')';
+    context.beginPath();
+    context.moveTo(0, -size);
+    context.quadraticCurveTo(size * 0.12, -size * 0.12, size, 0);
+    context.quadraticCurveTo(size * 0.12, size * 0.12, 0, size);
+    context.quadraticCurveTo(-size * 0.12, size * 0.12, -size, 0);
+    context.quadraticCurveTo(-size * 0.12, -size * 0.12, 0, -size);
+    context.fill();
+    context.restore();
+  }
+
+  function drawFlower(centerX, centerY, scale) {
+    context.save();
+    context.translate(centerX, centerY);
+    context.scale(scale, scale);
+    context.fillStyle = 'rgba(106, 29, 51, 0.78)';
+    for (var petal = 0; petal < 8; petal++) {
+      context.rotate(Math.PI / 4);
+      context.beginPath();
+      context.ellipse(0, -6, 1.9, 4.2, 0, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.fillStyle = 'rgba(255, 250, 239, 0.95)';
+    context.beginPath();
+    context.arc(0, 0, 1.9, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+  }
+
+  function drawCover() {
+    var bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+
+    width = bounds.width;
+    height = bounds.height;
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    context.globalCompositeOperation = 'source-over';
+
+    /* 1 — gold foil base */
+    var foil = context.createLinearGradient(0, 0, width, height);
+    foil.addColorStop(0, '#a76d2d');
+    foil.addColorStop(0.22, '#f4dd9d');
+    foil.addColorStop(0.48, '#cf9f4e');
+    foil.addColorStop(0.74, '#f8e9b8');
+    foil.addColorStop(1, '#b17433');
+    context.fillStyle = foil;
+    context.fillRect(0, 0, width, height);
+
+    /* 2 — jaali lattice */
+    var step = 18;
+    context.strokeStyle = 'rgba(95, 32, 44, 0.17)';
+    context.lineWidth = 1;
+    context.beginPath();
+    for (var d = -height; d < width + height; d += step) {
+      context.moveTo(d, 0);
+      context.lineTo(d + height, height);
+      context.moveTo(d + height, 0);
+      context.lineTo(d, height);
+    }
+    context.stroke();
+    context.fillStyle = 'rgba(255, 248, 225, 0.42)';
+    for (var gx = 0; gx < width + step; gx += step * 2) {
+      for (var gy = 0; gy < height + step; gy += step * 2) {
+        context.beginPath();
+        context.moveTo(gx, gy - 2.4);
+        context.lineTo(gx + 2.4, gy);
+        context.lineTo(gx, gy + 2.4);
+        context.lineTo(gx - 2.4, gy);
+        context.closePath();
+        context.fill();
+      }
+    }
+
+    /* 3 — double border */
+    context.strokeStyle = 'rgba(95, 32, 44, 0.6)';
+    context.lineWidth = 1.2;
+    roundRectPath(5, 5, width - 10, height - 10, 11);
+    context.stroke();
+    context.strokeStyle = 'rgba(255, 250, 235, 0.8)';
+    context.lineWidth = 1;
+    roundRectPath(9.5, 9.5, width - 19, height - 19, 8);
+    context.stroke();
+
+    /* 4 — centre plaque with label */
+    var label = 'SCRATCH TO REVEAL';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.font = '700 13px "Cormorant Garamond", Georgia, serif';
+    try { context.letterSpacing = '3px'; } catch (e) {}
+    var textWidth = context.measureText(label).width;
+    var plaqueW = Math.min(textWidth + 70, width - 30);
+    var plaqueH = 36;
+    var px = (width - plaqueW) / 2;
+    var py = (height - plaqueH) / 2;
+    var plaque = context.createLinearGradient(0, py, 0, py + plaqueH);
+    plaque.addColorStop(0, 'rgba(255, 246, 214, 0.9)');
+    plaque.addColorStop(1, 'rgba(240, 212, 140, 0.88)');
+    context.fillStyle = plaque;
+    roundRectPath(px, py, plaqueW, plaqueH, plaqueH / 2);
+    context.fill();
+    context.strokeStyle = 'rgba(95, 32, 44, 0.55)';
+    context.lineWidth = 1;
+    roundRectPath(px, py, plaqueW, plaqueH, plaqueH / 2);
+    context.stroke();
+    drawFlower(px + 17, height / 2, 0.9);
+    drawFlower(px + plaqueW - 17, height / 2, 0.9);
+    context.fillStyle = 'rgba(255, 255, 255, 0.7)';
+    context.fillText(label, width / 2 + 1.5, height / 2 + 1.5);
+    context.fillStyle = '#57202a';
+    context.fillText(label, width / 2 + 1.5, height / 2 + 0.5);
+    try { context.letterSpacing = '0px'; } catch (e) {}
+
+    /* 5 — sparkles */
+    drawStar(width * 0.14, height * 0.28, 6, 0.9);
+    drawStar(width * 0.86, height * 0.72, 6, 0.9);
+    drawStar(width * 0.80, height * 0.22, 4, 0.75);
+    drawStar(width * 0.22, height * 0.78, 4, 0.75);
+
+    card.classList.add('is-ready');
+  }
+
+  function burst() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var area = canvas.parentElement;
+    if (!area) return;
+    var cx = area.offsetLeft + area.offsetWidth / 2;
+    var cy = area.offsetTop + area.offsetHeight / 2;
+    for (var i = 0; i < 18; i++) {
+      var spark = document.createElement('span');
+      var angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.3;
+      var dist = 70 + Math.random() * 90;
+      spark.className = 'dsc-spark';
+      spark.style.left = cx + 'px';
+      spark.style.top = cy + 'px';
+      spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      spark.style.setProperty('--dy', Math.sin(angle) * dist * 0.8 + 'px');
+      card.appendChild(spark);
+      (function (el) { setTimeout(function () { el.remove(); }, 1300); })(spark);
+    }
+  }
+
+  function getPoint(event) {
+    var bounds = canvas.getBoundingClientRect();
+    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+  }
+
+  function scratch(point) {
+    context.globalCompositeOperation = 'destination-out';
+    context.lineWidth = 44;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.beginPath();
+    if (lastPoint) {
+      context.moveTo(lastPoint.x, lastPoint.y);
+    } else {
+      context.moveTo(point.x, point.y);
+    }
+    context.lineTo(point.x, point.y);
+    context.stroke();
+    lastPoint = point;
+  }
+
+  function reveal() {
+    if (isRevealed) return;
+    isRevealed = true;
+    isDrawing = false;
+    card.classList.add('is-revealed');
+    burst();
+    if (hint) hint.textContent = 'Our wedding date has been revealed';
+    canvas.setAttribute('aria-pressed', 'true');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.tabIndex = -1;
+  }
+
+  function checkScratchProgress() {
+    var pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    var cleared = 0;
+    var sampled = 0;
+    for (var index = 3; index < pixels.length; index += 16) {
+      sampled++;
+      if (pixels[index] < 128) cleared++;
+    }
+    if (sampled && cleared / sampled >= 0.4) reveal();
+  }
+
+  canvas.setAttribute('aria-pressed', 'false');
+  drawCover();
+  /* redraw once the web font is ready so the label uses Cormorant */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { if (!isRevealed && !hasScratched) drawCover(); });
+  }
+  canvas.addEventListener('pointerdown', function (event) {
+    if (isRevealed || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    event.preventDefault();
+    canvas.setPointerCapture(event.pointerId);
+    isDrawing = true;
+    hasScratched = true;
+    lastPoint = null;
+    scratch(getPoint(event));
+  });
+  canvas.addEventListener('pointermove', function (event) {
+    if (!isDrawing || isRevealed) return;
+    scratch(getPoint(event));
+  });
+  function endScratch() {
+    if (!isDrawing) return;
+    isDrawing = false;
+    lastPoint = null;
+    checkScratchProgress();
+  }
+  canvas.addEventListener('pointerup', endScratch);
+  canvas.addEventListener('pointercancel', endScratch);
+  canvas.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      reveal();
+    }
+  });
+  canvas.addEventListener('click', function (event) {
+    if (event.detail === 0) reveal();
+  });
+  window.addEventListener('resize', function () {
+    if (!isRevealed) drawCover();
+  }, { passive: true });
 })();

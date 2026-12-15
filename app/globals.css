@@ -1303,18 +1303,6 @@
       to   { opacity: .68; transform: scale(1) translateY(0); }
     }
 
-    /* Date — warm rose pulse after reveal */
-    @keyframes datePulse {
-      0%,100% { text-shadow: 0 0 0px rgba(166,56,79,0); }
-      50%      { text-shadow: 0 0 22px rgba(166,56,79,.36), 0 0 8px rgba(216,169,87,.22); }
-    }
-
-    /* Venue — very gentle perpetual drift */
-    @keyframes venueDrift {
-      0%,100% { transform: translateY(0); opacity: .65; }
-      50%      { transform: translateY(-2px); opacity: .80; }
-    }
-
     /* Occasion — italic shimmer */
     @keyframes occasionShimmer {
       from { opacity: 0; letter-spacing: .01em; transform: translateY(10px); }
@@ -1329,7 +1317,6 @@
     .inv-names,
     .inv-parents,
     .inv-occasion,
-    .inv-meta,
     .inv-cta { opacity: 0; }
 
     /* Staggered reveals — each element gets a character-appropriate animation */
@@ -1346,11 +1333,6 @@
     }
     .invite-section.invite-active .inv-parents  { animation: inkSettle      1.1s cubic-bezier(.16,1,.3,1) .88s  both; }
     .invite-section.invite-active .inv-occasion { animation: occasionShimmer 1.0s cubic-bezier(.16,1,.3,1) 1.05s both; }
-    .invite-section.invite-active .inv-meta     { animation: inkSettle      1.0s cubic-bezier(.16,1,.3,1) 1.20s both; }
-    /* Persistent glow on date after it fades in (~2.2s from active) */
-    .invite-section.invite-active .inv-date     { animation: datePulse  4.2s ease-in-out 2.4s infinite; }
-    /* Venue breathes gently */
-    .invite-section.invite-active .inv-venue    { animation: venueDrift 6.0s ease-in-out 2.8s infinite; }
 
     /* ── Text element styles — dark colors for ivory card surface ── */
 
@@ -1453,18 +1435,36 @@
     /* Couple names — focal hero, larger */
     .inv-names {
       font-family: var(--display);
-      font-size: clamp(4.2rem, 9vw, 6.4rem);
       font-weight: 300;
       font-style: italic;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(4px, .7svh, 8px);
+      width: 100%;
       color: #C8902A;
-      line-height: 1.1;
-      letter-spacing: .05em;
+      line-height: 1.08;
+      letter-spacing: .02em;
       text-shadow: 0 1px 0 rgba(255,255,255,.5);
-      margin: 0.3rem 0;
-      white-space: normal;
+      margin: 0.2rem 0;
       overflow-wrap: break-word;
       word-break: break-word;
       position: relative;
+    }
+    .inv-person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      width: 100%;
+    }
+    .inv-person-name {
+      display: block;
+      max-width: 100%;
+      color: #C8902A;
+      font-size: clamp(1.8rem, 4vw, 3.35rem);
+      line-height: 1.04;
+      overflow-wrap: anywhere;
     }
     /* Golden radiance bloom behind the names — feels like diya light on gold leaf */
     .inv-names::before {
@@ -1486,28 +1486,25 @@
     .inv-amp {
       font-family: var(--script);
       font-style: normal;
-      font-size: .80em;
+      font-size: clamp(1.8rem, 3.4vw, 2.4rem);
       color: #C8902A;
+      line-height: .8;
+      margin: 1px 0;
     }
 
-    /* Parent lines — each line separated by a hairline rule */
+    /* Parent names stay grouped with the matching partner */
     .inv-parents {
+      display: block;
+      width: 100%;
+      max-width: 100%;
       font-family: var(--display);
       font-style: italic;
-      font-size: 1.10rem;
+      font-size: clamp(.65rem, 1.25vw, .94rem);
       color: var(--ink);
       opacity: .88;
-      line-height: 1.52;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin-bottom: 0.5rem;
-      width: 92%;
+      line-height: 1.28;
+      margin: 0;
       text-shadow: 0 1px 4px rgba(247,238,220,.40);
-    }
-    .inv-parents p { margin: 0; padding: 6px 0; }
-    .inv-parents p + p {
-      border-top: 1px solid rgba(119,40,58,.14);
     }
 
     /* Short occasion line */
@@ -1518,32 +1515,6 @@
       color: var(--ink);
       opacity: .65;
       margin-bottom: 0.55rem;
-    }
-
-    /* Date & venue — anchored below a rule */
-    .inv-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding-top: 0.55rem;
-      border-top: 1px solid rgba(119,40,58,.15);
-      width: 84%;
-    }
-    .inv-date {
-      font-family: var(--display);
-      font-size: 1.79rem;
-      letter-spacing: .16em;
-      color: var(--rose-dark);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .inv-venue {
-      font-family: var(--display);
-      font-style: italic;
-      font-size: 1.29rem;
-      color: var(--ink);
-      opacity: .65;
     }
 
     /* CTA button — styled for dark Pichwai background */
@@ -3134,21 +3105,15 @@
         bottom: 6%;
       }
       .inv-cta { bottom: 4%; }
-      .inv-names { font-size: clamp(3.4rem, 11vw, 4.5rem); }
       .inv-overline { font-size: .81rem; }
       .inv-blessing p:not(.inv-overline) { font-size: .98rem; }
       .inv-kicker { font-size: .95rem; }
-      .inv-parents { font-size: 1.00rem; }
       .inv-occasion { font-size: 1.06rem; }
-      .inv-venue { font-size: 1.18rem; }
-      .inv-date { font-size: 1.57rem; }
       .inv-lotus-div { width: clamp(60px, 17vw, 90px); margin: 0.1rem auto; }
       .inv-blessing { margin-bottom: 0.2rem; padding-bottom: 0.3rem; }
       .inv-blessing-alt { margin-bottom: 0.2rem; padding-bottom: 0.3rem; }
       .inv-kicker { margin-bottom: 0.1rem; }
-      .inv-parents { margin-bottom: 0.2rem; }
       .inv-occasion { margin-bottom: 0.25rem; }
-      .inv-meta { padding-top: 0.25rem; }
     }
 
     /* ══════════════════════════════════════════════════════════
@@ -4443,7 +4408,7 @@
       font-size: clamp(.70rem,2.1vw,.82rem);
       letter-spacing: .24em;
       text-transform: uppercase;
-      color: rgba(216,169,87,.44);
+      color: rgba(247,226,190,0.72);
       opacity: 0;
       transition: opacity 700ms ease;
       transition-delay: 840ms;
@@ -4687,29 +4652,9 @@
         width: clamp(54px, 10vw, 80px);
       }
 
-      .inv-names {
-        font-size: clamp(3.6rem, 5.2vw, 4.8rem);
-        white-space: nowrap;
-        margin-top: 0;
-        margin-bottom: 0;
-      }
-
-      /* Compress bottom elements */
-      .inv-parents {
-        max-width: 420px;
-        margin-bottom: 0.2rem;
-        font-size: 0.95rem;
-      }
-
-      .inv-parents p { padding: 3px 0; }
-
       .inv-occasion {
         font-size: 1rem;
         margin-bottom: 0.25rem;
-      }
-
-      .inv-meta {
-        gap: 1px;
       }
 
       .inv-cta {
@@ -5212,10 +5157,6 @@
       .invite-text-content {
         max-width: min(540px, 46vw);
         height: min(580px, 60svh);
-      }
-
-      .inv-names {
-        font-size: clamp(5.95rem, 6.4vw, 7.5rem);
       }
 
       .evt-journey {
@@ -5849,6 +5790,7 @@
       transition-delay: 1.35s;
     }
     .rsvp-map-card {
+      position: relative;
       width: 100%;
       border: 1px solid rgba(216,169,87,.42);
       border-radius: 16px;
@@ -5857,6 +5799,23 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       box-shadow: 0 10px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(216,169,87,.18);
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    .rsvp-map-card:hover,
+    .rsvp-map-card:focus-within {
+      border-color: rgba(216,169,87,.78);
+      box-shadow: 0 12px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(216,169,87,.24);
+    }
+    .rsvp-map-card-link {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: block;
+      border-radius: inherit;
+    }
+    .rsvp-map-card-link:focus-visible {
+      outline: 2px solid var(--amber-lit);
+      outline-offset: -5px;
     }
     .rsvp-map-frame {
       position: relative;
@@ -5869,6 +5828,7 @@
       width: 100%; height: 100%;
       border: 0;
       filter: sepia(.18) saturate(.92) contrast(.96);
+      pointer-events: none;
     }
     .rsvp-map-info {
       padding: 14px 18px 16px;
@@ -5896,60 +5856,267 @@
       font-size: .92rem;
       letter-spacing: .24em;
       text-transform: uppercase;
-      color: rgba(216,169,87,.85);
+      color: rgba(247,238,220,.78);
     }
-    .rsvp-map-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: clamp(10px, 3vw, 16px);
-      justify-content: center;
-      align-items: center;
-    }
-    .rsvp-map-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: rgba(247,226,190,.92);
-      background: rgba(6,13,11,.58);
-      border: 1px solid rgba(216,169,87,.52);
-      border-radius: 999px;
-      padding: 10px clamp(20px, 5vw, 28px);
-      font-family: var(--display);
-      font-style: italic;
-      font-size: clamp(.96rem, 3.8vw, 1.08rem);
-      font-weight: 500;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow:
-        0 4px 18px rgba(0,0,0,.28),
-        inset 0 1px 0 rgba(216,169,87,.12);
-      transition: background .28s ease, border-color .28s ease, box-shadow .28s ease, transform .18s ease;
-    }
-    .rsvp-map-btn:hover {
-      background: rgba(216,169,87,.12);
-      border-color: rgba(216,169,87,.78);
-      transform: translateY(-1px);
-      box-shadow:
-        0 8px 26px rgba(0,0,0,.34),
-        inset 0 1px 0 rgba(216,169,87,.2);
-    }
-    .rsvp-map-btn:active { transform: translateY(0); }
-    .rsvp-map-btn:focus-visible,
     .ft-developed a:focus-visible,
     .ft-whatsapp:focus-visible {
       outline: 2px solid var(--amber-lit);
       outline-offset: 4px;
     }
-    .rsvp-map-pin { width: 20px; height: 20px; flex: none; color: rgba(240,200,106,.95); }
     .rsvp-map-helper {
       font-family: var(--body);
       font-style: italic;
       font-size: .98rem;
       color: rgba(247,238,220,.58);
       text-shadow: 0 2px 10px rgba(0,0,0,.5);
+    }
+    /* ═══════════════════════════════════════════════════════════
+       SCRATCH CARD — royal arch ticket (wine + gold foil)
+    ═══════════════════════════════════════════════════════════ */
+    .date-reveal-section {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: 34svh;
+      padding: clamp(40px, 7svh, 68px) 16px;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(57,13,25,.18), rgba(36,10,19,.3)),
+        url("/assets/hero/pn-hro-bg-courtyard-lit-d-v03.webp") center 46% / cover;
+    }
+    .date-scratch-card {
+      position: relative;
+      isolation: isolate;
+      width: min(400px, 100%);
+      padding: clamp(66px, 16vw, 84px) clamp(20px, 6vw, 40px) clamp(28px, 5vw, 36px);
+      border: 1.5px solid rgba(240,200,106,.8);
+      border-radius: 170px 170px 20px 20px;
+      background:
+        radial-gradient(120% 60% at 50% 0%, rgba(240,200,106,.24), transparent 62%),
+        radial-gradient(rgba(240,200,106,.11) 1px, transparent 1.5px) 0 0 / 16px 16px,
+        linear-gradient(170deg, #7a2440 0%, #5a1830 46%, #3a0f1f 100%);
+      box-shadow:
+        0 26px 64px rgba(20,4,10,.6),
+        0 0 46px rgba(240,200,106,.14),
+        inset 0 1px 0 rgba(255,236,190,.35);
+      text-align: center;
+    }
+    /* inner hairline frame, follows the arch */
+    .date-scratch-card::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 9px;
+      border: 1px solid rgba(240,200,106,.38);
+      border-radius: 161px 161px 12px 12px;
+      pointer-events: none;
+    }
+    .dsc-lotus {
+      position: absolute;
+      z-index: 1;
+      top: clamp(22px, 5vw, 30px);
+      left: 50%;
+      width: clamp(46px, 12vw, 58px);
+      transform: translateX(-50%);
+      filter: drop-shadow(0 0 10px rgba(240,200,106,.55)) drop-shadow(0 3px 6px rgba(0,0,0,.4));
+    }
+    .date-reveal-kicker {
+      position: relative;
+      z-index: 1;
+      color: var(--amber-lit);
+      font-family: var(--display);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0,0,0,.45);
+    }
+    .date-reveal-title {
+      position: relative;
+      z-index: 1;
+      margin: 6px 0 12px;
+      color: var(--ivory);
+      font-family: var(--script);
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      text-shadow: 0 0 22px rgba(240,200,106,.35), 0 3px 14px rgba(0,0,0,.5);
+    }
+    .dsc-divider {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 18px;
+      width: min(230px, 80%);
+    }
+    .dsc-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240,200,106,.8));
+    }
+    .dsc-divider span:last-child {
+      background: linear-gradient(270deg, transparent, rgba(240,200,106,.8));
+    }
+    .dsc-divider i {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      transform: rotate(45deg);
+      background: var(--amber-lit);
+      box-shadow: 0 0 10px rgba(240,200,106,.8);
+    }
+
+    .date-scratch-area {
+      position: relative;
+      z-index: 1;
+      width: min(330px, 100%);
+      height: clamp(92px, 25vw, 116px);
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1.5px solid rgba(240,200,106,.9);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fff8e6, #f1dcae);
+      box-shadow:
+        inset 0 2px 10px rgba(119,40,58,.2),
+        0 10px 26px rgba(0,0,0,.42),
+        0 0 0 5px rgba(240,200,106,.12);
+    }
+    /* foil shimmer sweep */
+    .date-scratch-area::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
+      transform: translateX(-130%);
+      animation: dscShimmer 3.8s ease-in-out 1s infinite;
+    }
+    @keyframes dscShimmer {
+      0%   { transform: translateX(-130%); }
+      55%, 100% { transform: translateX(130%); }
+    }
+    .date-scratch-card.is-revealed .date-scratch-area::after { display: none; }
+
+    .date-scratch-value {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0 12px;
+      color: #6a1d33;
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 6.4vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
+      opacity: 0;
+      transition: opacity .45s ease;
+    }
+    .date-scratch-card.is-ready .date-scratch-value,
+    .date-scratch-card.is-revealed .date-scratch-value { opacity: 1; }
+    .date-scratch-card.is-revealed .date-scratch-value {
+      animation: dscReveal .95s cubic-bezier(.2,.85,.25,1) both;
+    }
+    .date-scratch-card.is-revealed .date-scratch-area {
+      animation: dscGlow 1.6s ease-out both;
+    }
+    @keyframes dscReveal {
+      0%   { transform: scale(.82); filter: blur(5px); }
+      100% { transform: scale(1);   filter: blur(0); }
+    }
+    @keyframes dscGlow {
+      0%   { box-shadow: inset 0 2px 10px rgba(119,40,58,.2), 0 10px 26px rgba(0,0,0,.42), 0 0 0 5px rgba(240,200,106,.12); }
+      35%  { box-shadow: inset 0 2px 10px rgba(119,40,58,.2), 0 10px 26px rgba(0,0,0,.42), 0 0 0 10px rgba(240,200,106,.34), 0 0 44px rgba(240,200,106,.75); }
+      100% { box-shadow: inset 0 2px 10px rgba(119,40,58,.2), 0 10px 26px rgba(0,0,0,.42), 0 0 0 5px rgba(240,200,106,.2), 0 0 24px rgba(240,200,106,.35); }
+    }
+
+    .date-scratch-canvas {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity .5s ease;
+    }
+    .date-scratch-canvas:active { cursor: grabbing; }
+    .date-scratch-canvas:focus-visible {
+      outline: 2px solid var(--amber-lit);
+      outline-offset: -5px;
+    }
+    .date-scratch-card.is-revealed .date-scratch-canvas {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .date-scratch-hint {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      color: rgba(247,238,220,.78);
+      font-family: var(--display);
+      font-size: .98rem;
+      font-style: italic;
+      letter-spacing: .03em;
+      text-shadow: 0 2px 10px rgba(0,0,0,.45);
+    }
+
+    /* celebration sparks (created by script.js on reveal) */
+    .dsc-spark {
+      position: absolute;
+      z-index: 3;
+      width: 7px;
+      height: 7px;
+      margin: -3.5px 0 0 -3.5px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, #fff 0%, #f0c86a 55%, transparent 72%);
+      animation: dscSpark 1.15s cubic-bezier(.15,.7,.3,1) forwards;
+    }
+    @keyframes dscSpark {
+      0%   { transform: translate(0,0) scale(.4); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .date-scratch-area::after { animation: none; display: none; }
+      .date-scratch-card.is-revealed .date-scratch-value,
+      .date-scratch-card.is-revealed .date-scratch-area { animation: none; }
+      .dsc-spark { display: none; }
+    }
+    .lotus-cta-label {
+      padding: .24em .72em;
+      border: 1px solid rgba(216,169,87,.7);
+      border-radius: 999px;
+      background: rgba(247,238,220,.9);
+      box-shadow: 0 3px 14px rgba(0,0,0,.38);
+      color: #3e2b22;
+      text-shadow: 0 1px 0 rgba(255,255,255,.55);
+    }
+    @media (max-width: 767px) {
+      .inv-blessing-alt-line1,
+      .inv-blessing-alt-line2 {
+        font-size: clamp(.72rem, 3.2vw, .84rem);
+        line-height: 1.25;
+      }
+      .rsvp-section { min-height: 0; padding: 24px 0 12px; }
+      .rsvp-lotus-top {
+        width: min(230px, 70vw);
+        margin-top: 20px;
+      }
+      .rsvp-content { padding: 10px 18px 28px; }
+      .rsvp-body { margin-bottom: 18px; }
+      .rsvp-map { gap: 12px; }
+      .date-reveal-section { padding: 36px 14px; }
+      .date-scratch-card { border-radius: 140px 140px 18px 18px; }
+      .date-scratch-card::before { border-radius: 131px 131px 10px 10px; }
+      .inv-person-name { font-size: clamp(1.7rem, 8vw, 2.2rem); }
     }
     .wedding-footer {
       display: flex;

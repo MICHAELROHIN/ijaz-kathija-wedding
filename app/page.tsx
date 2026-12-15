@@ -75,7 +75,6 @@ const VENUE_QUERY = encodeURIComponent(
 );
 const MAP_EMBED_URL = `https://www.google.com/maps?q=${VENUE_QUERY}&output=embed`;
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${VENUE_QUERY}`;
-const APPLE_MAPS_URL = `https://maps.apple.com/?daddr=${VENUE_QUERY}&q=${encodeURIComponent(VENUE_NAME)}`;
 
 export default function Home() {
   return (
@@ -335,7 +334,19 @@ export default function Home() {
             />
 
             <h2 className="inv-names" id="inviteTitle">
-              Ijaz Ahamed <span className="inv-amp">&amp;</span> Kathija Zulaikha
+              <span className="inv-person inv-groom">
+                <span className="inv-person-name inv-groom-name">Ijaz Ahamed</span>
+                <span className="inv-parents inv-groom-parents">
+                  (S/O Mr. Mohammed Shaik Abdul Khader &amp; Mrs. Shajitha Parveen)
+                </span>
+              </span>
+              <span className="inv-amp" aria-hidden="true">&amp;</span>
+              <span className="inv-person inv-bride">
+                <span className="inv-person-name inv-bride-name">Kathija Zulaikha</span>
+                <span className="inv-parents inv-bride-parents">
+                  (D/O Mr. Jamal Mohammed Sharfuddin &amp; Mrs. Shakila Banu)
+                </span>
+              </span>
             </h2>
 
             <img
@@ -346,17 +357,7 @@ export default function Home() {
               decoding="async"
             />
 
-            <div className="inv-parents">
-              <p>S/O Mr. Mohammed Shaik Abdul Khader &amp; Mrs. Shajitha Parveen</p>
-              <p>D/O Mr.  Jamal Mohammed Sharfuddin &amp; Mrs. Shakila Banu</p>
-            </div>
-
             <p className="inv-occasion">invite you to celebrate their wedding</p>
-
-            <div className="inv-meta">
-              <p className="inv-date">15 January 2027</p>
-              <p className="inv-venue">Buhari Blue Lagoon, Rani Mahal 5/72, Raja Nagar, Neelankarai, Chennai-115</p>
-            </div>
           </div>
 
           {/* CTA outside the arch — floats on the Pichwai background */}
@@ -365,6 +366,61 @@ export default function Home() {
               View Events
             </a>
           </div> */}
+        </section>
+
+        <section className="date-reveal-section" aria-labelledby="dateRevealTitle">
+          <div className="date-scratch-card" id="dateScratchCard">
+            {/* Gold lotus crest at the top of the arch */}
+            <svg className="dsc-lotus" viewBox="0 0 60 36" fill="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="dscLotusGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#fff0c2" />
+                  <stop offset="60%" stopColor="#f0c86a" />
+                  <stop offset="100%" stopColor="#c98f3a" />
+                </linearGradient>
+              </defs>
+              <g fill="url(#dscLotusGold)" stroke="rgba(90,24,48,.55)" strokeWidth=".6">
+                <ellipse cx="30" cy="22" rx="5.2" ry="13" transform="rotate(-62 30 33)" />
+                <ellipse cx="30" cy="22" rx="5.2" ry="13" transform="rotate(62 30 33)" />
+                <ellipse cx="30" cy="22" rx="5.4" ry="14" transform="rotate(-32 30 33)" />
+                <ellipse cx="30" cy="22" rx="5.4" ry="14" transform="rotate(32 30 33)" />
+                <ellipse cx="30" cy="20" rx="5.8" ry="15" />
+              </g>
+            </svg>
+
+            <p className="date-reveal-kicker">A little surprise</p>
+            {/* <h2 className="date-reveal-title" id="dateRevealTitle">Scratch to &ldquo;Reveal&rdquo;</h2> */}
+
+            <div className="dsc-divider" aria-hidden="true">
+              <span />
+              <i />
+              <span />
+            </div>
+
+            <div className="date-scratch-area">
+              <time
+                className="date-scratch-value"
+                id="scratchDate"
+                dateTime={WEDDING_CONFIG.couple.date}
+              >
+                {WEDDING_DATE_LABEL}
+              </time>
+              <canvas
+                className="date-scratch-canvas"
+                id="dateScratchCanvas"
+                role="button"
+                tabIndex={0}
+                aria-pressed="false"
+                aria-label="Scratch to reveal the wedding date"
+                aria-describedby="dateScratchHint"
+              >
+                Scratch to reveal the wedding date.
+              </canvas>
+            </div>
+            <p className="date-scratch-hint" id="dateScratchHint">
+              Scratch the card with your finger or cursor to reveal the date
+            </p>
+          </div>
         </section>
 
         {false && (
@@ -848,6 +904,8 @@ export default function Home() {
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     allowFullScreen
+                    aria-hidden="true"
+                    tabIndex={-1}
                   />
                 </div>
                 <div className="rsvp-map-info">
@@ -855,38 +913,16 @@ export default function Home() {
                   <p className="rsvp-map-addr">{VENUE_ADDRESS}</p>
                   <p className="rsvp-map-date">{WEDDING_DATE_LABEL}</p>
                 </div>
-              </div>
-
-              <div className="rsvp-map-actions">
                 <a
-                  className="rsvp-map-btn"
+                  className="rsvp-map-card-link"
                   href={MAP_DIRECTIONS_URL}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Get directions to ${VENUE_NAME} in Google Maps`}
-                >
-                  <svg className="rsvp-map-pin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinejoin="round"
-                    />
-                    <circle cx="12" cy="10" r="2.6" stroke="currentColor" strokeWidth="1.6" />
-                  </svg>
-                  <span>GET DIRECTIONS</span>
-                </a>
-                <a
-                  className="rsvp-cal-btn rsvp-apple-maps"
-                  href={APPLE_MAPS_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open ${VENUE_NAME} in Apple Maps`}
-                >
-                  Open in Apple Maps
-                </a>
+                />
               </div>
-              <p className="rsvp-map-helper">Tap to open the route to the venue in your maps app.</p>
+
+              <p className="rsvp-map-helper">Tap the venue card to open directions in Google Maps.</p>
             </div>
           </div>
         </section>
