@@ -5870,6 +5870,86 @@
       color: rgba(247,238,220,.58);
       text-shadow: 0 2px 10px rgba(0,0,0,.5);
     }
+    .nikkah-section {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: clamp(44px, 7vw, 72px) 18px;
+      overflow: hidden;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(216,169,87,.12), transparent 62%),
+        linear-gradient(180deg, #2b111e 0%, #170d15 100%);
+    }
+    .nikkah-card {
+      width: min(560px, 100%);
+      padding: clamp(28px, 6vw, 42px) clamp(20px, 5vw, 36px);
+      border: 1px solid rgba(216,169,87,.55);
+      background: rgba(22,9,16,.48);
+      box-shadow:
+        0 20px 50px rgba(0,0,0,.32),
+        inset 0 1px 0 rgba(255,236,190,.12);
+      text-align: center;
+    }
+    .nikkah-eyebrow {
+      margin: 0 0 10px;
+      color: rgba(247,238,220,.72);
+      font-family: var(--display);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .nikkah-title {
+      margin: 0;
+      color: var(--ivory);
+      font-family: var(--script);
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 400;
+      line-height: 1.1;
+      text-shadow: 0 0 22px rgba(240,200,106,.22);
+    }
+    .nikkah-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: min(220px, 76%);
+      margin: 18px auto 16px;
+    }
+    .nikkah-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240,200,106,.8));
+    }
+    .nikkah-divider span:last-child {
+      background: linear-gradient(270deg, transparent, rgba(240,200,106,.8));
+    }
+    .nikkah-divider i {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      transform: rotate(45deg);
+      background: var(--amber-lit);
+      box-shadow: 0 0 10px rgba(240,200,106,.65);
+    }
+    .nikkah-time {
+      margin: 0;
+      color: var(--amber-lit);
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 6.5vw, 2rem);
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .nikkah-dinner {
+      margin: 12px 0 0;
+      color: rgba(247,238,220,.82);
+      font-family: var(--display);
+      font-size: 1.08rem;
+      font-style: italic;
+    }
+
     /* ═══════════════════════════════════════════════════════════
        SCRATCH CARD — royal arch ticket (wine + gold foil)
     ═══════════════════════════════════════════════════════════ */

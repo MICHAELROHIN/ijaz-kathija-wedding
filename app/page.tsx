@@ -423,8 +423,28 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="nikkah-section" id="events" aria-labelledby="nikkahTitle">
+          <div className="nikkah-card">
+            <p className="nikkah-eyebrow">Wedding Day Schedule</p>
+            <h2 className="nikkah-title" id="nikkahTitle">
+              Nikkah Ceremony
+            </h2>
+            <div className="nikkah-divider" aria-hidden="true">
+              <span />
+              <i />
+              <span />
+            </div>
+            <p className="nikkah-time">
+              <time dateTime="18:00">6:00 PM</time>
+              <span aria-hidden="true"> – </span>
+              <time dateTime="19:30">7:30 PM</time>
+            </p>
+            <p className="nikkah-dinner">Followed by dinner</p>
+          </div>
+        </section>
+
         {false && (
-        <section className="section events-section" id="events" aria-labelledby="evtTitle">
+        <section className="section events-section" id="events-template" aria-labelledby="evtTitle">
           {/* Background gradient */}
           <div className="evt-bg" aria-hidden="true" />
           {/* Rose watercolor texture at very low opacity */}
